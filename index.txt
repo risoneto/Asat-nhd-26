@@ -1,0 +1,188 @@
+/*
+NEXT.JS READY
+
+Cara pakai:
+1. Buat project:
+   npx create-next-app@latest asat-online
+
+2. Ganti isi file:
+   app/page.jsx
+
+3. Jalankan:
+   npm run dev
+
+4. Upload ke GitHub lalu deploy di Vercel
+
+5. Agar mode ujian lebih aman:
+   - gunakan Safe Exam Browser (SEB)
+   - aktifkan mode kiosk browser di sekolah
+   - nonaktifkan split screen dan multi tab browser
+*/
+
+// Siap upload ke GitHub dan deploy di Vercel / Netlify
+// File: app/page.jsx atau pages/index.jsx
+
+export default function ASATPortal() {
+  const schedule = [
+    {
+      day: 'Senin, 25 Mei 2026',
+      subjects: [
+        {
+          time: '07.30 – 09.30',
+          name: 'Bahasa Indonesia',
+          links: {
+            vii: 'https://forms.gle/fuBHFPK7jCzXsfrz8',
+            viii: 'https://forms.gle/LJ8DC7Qvw1CLGGWB9',
+          },
+        },
+        {
+          time: '10.00 – 11.30',
+          name: 'Al Qur’an Hadits',
+          links: {
+            vii: 'https://forms.gle/smQmDPMJ6H8ix9gPA',
+            viii: 'https://forms.gle/o1E2f3hTJLHpgWGZ9',
+          },
+        },
+      ],
+    },
+    {
+      day: 'Selasa, 26 Mei 2026',
+      subjects: [
+        {
+          time: '07.30 – 09.30',
+          name: 'Bahasa Inggris',
+          links: {
+            vii: 'https://forms.gle/G22NSFRTCUmXGmM29',
+            viii: 'https://forms.gle/vXzzZJX2dn2XydBb6',
+          },
+        },
+        {
+          time: '10.00 – 11.30',
+          name: 'Akidah Akhlak',
+          links: {
+            vii: 'https://forms.gle/vztNp638y4zAXWxc8',
+            viii: 'https://forms.gle/VivGgrZcuHSds45D6',
+          },
+        },
+      ],
+    },
+  ];
+
+  const lockScreen = () => {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+    alert(
+      'Mode ujian aktif. Jangan membuka tab atau aplikasi lain selama mengerjakan ASAT.'
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-950 text-white p-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/20 overflow-hidden">
+          <div className="relative p-10 text-center bg-gradient-to-r from-cyan-500/20 to-blue-600/20 border-b border-white/10">
+            <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,white,transparent_40%)]"></div>
+            <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-4">
+              ASESMEN SUMATIF AKHIR TAHUN
+            </h1>
+            <h2 className="text-2xl md:text-3xl font-bold text-cyan-200 mb-2">
+              (ASAT) ONLINE
+            </h2>
+            <p className="text-lg md:text-xl text-slate-200 font-medium">
+              Kelas VII dan VIII
+            </p>
+            <p className="text-xl md:text-2xl font-bold mt-4 text-yellow-300">
+              MTS NURUL HUDA PAGEDONGAN
+            </p>
+            <p className="mt-2 text-slate-300">
+              Tahun Pelajaran 2025 / 2026
+            </p>
+
+            <button
+              onClick={lockScreen}
+              className="mt-8 px-8 py-4 rounded-2xl bg-red-500 hover:bg-red-600 transition-all duration-300 font-bold text-lg shadow-xl"
+            >
+              AKTIFKAN MODE UJIAN
+            </button>
+
+            <p className="mt-4 text-sm text-slate-300 max-w-2xl mx-auto">
+              Setelah mode ujian diaktifkan, siswa diharapkan tetap fokus pada
+              pengerjaan soal dan tidak membuka aplikasi atau tab lain selama
+              ujian berlangsung.
+            </p>
+          </div>
+
+          <div className="p-8 grid gap-8">
+            {schedule.map((day, index) => (
+              <div
+                key={index}
+                className="bg-white/5 border border-white/10 rounded-3xl p-6 shadow-lg"
+              >
+                <div className="flex items-center justify-between flex-wrap gap-4 mb-6">
+                  <h3 className="text-2xl font-extrabold text-cyan-300">
+                    {day.day}
+                  </h3>
+                  <div className="px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-300/30 text-cyan-100 text-sm font-semibold">
+                    Jadwal Resmi ASAT
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  {day.subjects.map((subject, idx) => (
+                    <div
+                      key={idx}
+                      className="bg-slate-900/60 border border-white/10 rounded-2xl p-6 hover:scale-[1.01] transition-all duration-300"
+                    >
+                      <div className="flex justify-between items-start gap-4 mb-4">
+                        <div>
+                          <p className="text-sm text-slate-400">
+                            Waktu Ujian
+                          </p>
+                          <p className="text-lg font-bold text-yellow-300">
+                            {subject.time}
+                          </p>
+                        </div>
+                        <div className="px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 text-xs font-semibold">
+                          ONLINE
+                        </div>
+                      </div>
+
+                      <h4 className="text-2xl font-black mb-6 text-white">
+                        {subject.name}
+                      </h4>
+
+                      <div className="grid gap-4">
+                        <a
+                          href={subject.links.vii}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block w-full text-center py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-90 transition-all duration-300 font-bold shadow-lg"
+                        >
+                          Kelas VII
+                        </a>
+
+                        <a
+                          href={subject.links.viii}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block w-full text-center py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:opacity-90 transition-all duration-300 font-bold shadow-lg"
+                        >
+                          Kelas VIII
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="border-t border-white/10 bg-black/20 p-6 text-center text-slate-300 text-sm">
+            © 2026 MTS Nurul Huda Pagedongan — Portal Resmi ASAT Online
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
